@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Terminal } from "lucide-react";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -27,24 +26,22 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-background/95 backdrop-blur-sm border-b border-primary/20 py-2"
-          : "bg-transparent py-4"
+          ? "glass-card rounded-none border-x-0 border-t-0 py-3"
+          : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
-        <a href="#home" className="flex items-center gap-2 font-mono text-sm font-bold text-primary">
-          <Terminal size={16} />
-          <span className="animate-flicker">srijita_saha</span>
-          <span className="text-primary/50">$</span>
+        <a href="#home" className="font-heading text-xl font-bold gradient-text">
+          Srijita.
         </a>
 
         {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-0.5">
+        <div className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="px-3 py-1.5 text-xs font-mono font-medium text-muted-foreground hover:text-primary transition-colors border border-transparent hover:border-primary/20 rounded"
+              className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-primary/5"
             >
               {item.label}
             </a>
@@ -57,23 +54,22 @@ const Navbar = () => {
           className="lg:hidden flex flex-col gap-1.5 p-2"
           aria-label="Toggle menu"
         >
-          <span className={`block w-5 h-px bg-primary transition-transform ${mobileOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
-          <span className={`block w-5 h-px bg-primary transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-          <span className={`block w-5 h-px bg-primary transition-transform ${mobileOpen ? "-rotate-45 -translate-y-[7px]" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-foreground transition-transform ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-foreground transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-foreground transition-transform ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
         </button>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border border-primary/20 bg-background/95 backdrop-blur-sm mx-4 mt-2 p-3 rounded animate-fade-up">
+        <div className="lg:hidden glass-card mx-4 mt-2 p-4 rounded-2xl animate-fade-up">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-4 py-2.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors hover:bg-primary/5 rounded"
+              className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-primary/5"
             >
-              <span className="text-primary/40 mr-2">&gt;</span>
               {item.label}
             </a>
           ))}

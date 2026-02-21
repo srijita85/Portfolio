@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, ExternalLink } from "lucide-react";
+import { X } from "lucide-react";
 
 const projects = [
   {
@@ -25,7 +25,7 @@ const projects = [
     ],
   },
   {
-    title: "CropTracker",
+    title: "Crop Residue Tracker",
     subtitle: "CRM Tracking System",
     tags: ["IoT", "Data Analytics", "Hackathon"],
     points: [
@@ -41,79 +41,52 @@ const ProjectsSection = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 tech-grid-bg opacity-30" />
-      <div className="container mx-auto px-6 relative">
-        <div className="text-center mb-16">
-          <span className="font-mono text-xs text-primary/60 tracking-widest">$ ls -la projects/</span>
-          <h2 className="font-heading text-3xl lg:text-4xl font-bold gradient-text mt-3 tracking-wider animate-fade-up">
-            PROJECTS
-          </h2>
-        </div>
+    <section id="projects" className="py-24">
+      <div className="container mx-auto px-6">
+        <h2 className="font-heading text-4xl lg:text-5xl font-bold gradient-text text-center mb-16 animate-fade-up">
+          Projects
+        </h2>
 
-        <div className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {projects.map((proj, i) => (
             <div
               key={proj.title}
-              className="glass-card p-6 rounded cursor-pointer group animate-fade-up"
+              className="glass-card p-6 rounded-2xl cursor-pointer group animate-fade-up"
               style={{ animationDelay: `${(i + 1) * 0.15}s` }}
               onClick={() => setOpenIdx(i)}
             >
-              {/* Terminal header bar */}
-              <div className="flex items-center gap-1.5 mb-4">
-                <span className="w-2 h-2 rounded-full bg-destructive/60" />
-                <span className="w-2 h-2 rounded-full bg-muted-foreground/60" />
-                <span className="w-2 h-2 rounded-full bg-primary/60" />
-                <span className="font-mono text-[10px] text-muted-foreground ml-2">{proj.title.toLowerCase()}.tsx</span>
-              </div>
-
-              <h3 className="font-heading font-bold text-sm tracking-wider text-primary mb-1">{proj.title}</h3>
-              <p className="text-xs text-muted-foreground mb-4 font-body">{proj.subtitle}</p>
-
+              <h3 className="font-heading font-bold text-lg gradient-text mb-1">{proj.title}</h3>
+              <p className="text-sm text-muted-foreground mb-4">{proj.subtitle}</p>
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {proj.tags.map((tag) => (
-                  <span key={tag} className="px-2 py-0.5 text-[10px] font-mono rounded border border-primary/20 text-primary/80 bg-primary/5">
+                  <span key={tag} className="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-primary/10 text-primary">
                     {tag}
                   </span>
                 ))}
               </div>
-
-              <span className="text-xs text-primary font-mono group-hover:underline flex items-center gap-1">
-                <ExternalLink size={10} />
-                view_details()
-              </span>
+              <span className="text-xs text-primary font-medium group-hover:underline">View Details →</span>
             </div>
           ))}
         </div>
 
         {/* Modal */}
         {openIdx !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in" onClick={() => setOpenIdx(null)}>
-            <div className="glass-card p-8 rounded max-w-lg w-full animate-scale-in relative border border-primary/20" onClick={(e) => e.stopPropagation()}>
-              {/* Terminal bar */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-destructive/60" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-muted-foreground/60" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-primary/60" />
-                  <span className="font-mono text-xs text-muted-foreground ml-2">{projects[openIdx].title.toLowerCase()}_details.md</span>
-                </div>
-                <button onClick={() => setOpenIdx(null)} className="text-muted-foreground hover:text-primary transition-colors">
-                  <X size={16} />
-                </button>
-              </div>
-
-              <h3 className="font-heading text-xl font-bold text-primary tracking-wider mb-1">{projects[openIdx].title}</h3>
-              <p className="text-sm text-muted-foreground mb-4 font-body">{projects[openIdx].subtitle}</p>
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/20 backdrop-blur-sm animate-fade-in" onClick={() => setOpenIdx(null)}>
+            <div className="glass-card p-8 rounded-3xl max-w-lg w-full animate-scale-in relative" onClick={(e) => e.stopPropagation()}>
+              <button onClick={() => setOpenIdx(null)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
+                <X size={20} />
+              </button>
+              <h3 className="font-heading text-2xl font-bold gradient-text mb-1">{projects[openIdx].title}</h3>
+              <p className="text-sm text-muted-foreground mb-4">{projects[openIdx].subtitle}</p>
               <div className="flex flex-wrap gap-1.5 mb-5">
                 {projects[openIdx].tags.map((tag) => (
-                  <span key={tag} className="px-2.5 py-1 text-xs font-mono rounded border border-primary/20 text-primary bg-primary/5">{tag}</span>
+                  <span key={tag} className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-primary/10 text-primary">{tag}</span>
                 ))}
               </div>
               <ul className="space-y-2">
                 {projects[openIdx].points.map((p, j) => (
-                  <li key={j} className="text-sm text-foreground/80 flex items-start gap-2 font-body">
-                    <span className="text-primary font-mono text-xs mt-0.5">▹</span>
+                  <li key={j} className="text-sm text-foreground/80 flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
                     {p}
                   </li>
                 ))}

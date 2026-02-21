@@ -24,9 +24,9 @@ const Index = () => {
       <ContactSection />
 
       {/* Footer */}
-      <footer className="py-8 text-center border-t border-border">
-        <p className="text-xs font-mono text-muted-foreground">
-          <span className="text-primary/40">&gt;</span> © 2025 <span className="text-primary">srijita_saha</span> // built with passion
+      <footer className="py-8 text-center border-t border-border/50">
+        <p className="text-sm text-muted-foreground">
+          © 2025 <span className="gradient-text font-semibold">Srijita Saha</span>. Built with passion.
         </p>
       </footer>
     </div>
