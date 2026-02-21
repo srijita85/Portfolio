@@ -2,6 +2,16 @@ import { Users, Monitor, Code } from "lucide-react";
 
 const experiences = [
   {
+    role: "Backend Developer",
+    org: "Dizitup (AI-Based SaaS Startup)",
+    period: "Present",
+    icon: Code,
+    points: [
+      "Contributing to AI-powered SaaS solutions",
+      "Backend development & architecture",
+    ],
+  },
+  {
     role: "Outreach Lead",
     org: "Samarth, TMSL",
     period: "2024 – Present",
@@ -21,16 +31,6 @@ const experiences = [
       "Managed website updates & digital registrations",
       "Oversaw technical execution of events",
       "Designed digital assets & branding materials",
-    ],
-  },
-  {
-    role: "Backend Developer",
-    org: "Dizitup (AI-Based SaaS Startup)",
-    period: "Present",
-    icon: Code,
-    points: [
-      "Contributing to AI-powered SaaS solutions",
-      "Backend development & architecture",
     ],
   },
 ];
