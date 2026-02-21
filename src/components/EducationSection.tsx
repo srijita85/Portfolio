@@ -17,30 +17,34 @@ const educationData = [
 
 const EducationSection = () => {
   return (
-    <section id="education" className="py-24">
-      <div className="container mx-auto px-6">
-        <h2 className="font-heading text-4xl lg:text-5xl font-bold gradient-text text-center mb-16 animate-fade-up">
-          Education
-        </h2>
+    <section id="education" className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 tech-grid-bg opacity-30" />
+      <div className="container mx-auto px-6 relative">
+        <div className="text-center mb-16">
+          <span className="font-mono text-xs text-primary/60 tracking-widest">$ cat education.log</span>
+          <h2 className="font-heading text-3xl lg:text-4xl font-bold gradient-text mt-3 tracking-wider animate-fade-up">
+            EDUCATION
+          </h2>
+        </div>
 
         <div className="max-w-2xl mx-auto space-y-0">
           {educationData.map((edu, i) => (
             <div key={i} className="relative flex gap-6 animate-fade-up" style={{ animationDelay: `${(i + 1) * 0.15}s` }}>
               {/* Timeline line */}
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center text-primary-foreground shrink-0">
-                  <GraduationCap size={20} />
+                <div className="w-10 h-10 rounded border border-primary/40 bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <GraduationCap size={18} />
                 </div>
                 {i < educationData.length - 1 && (
-                  <div className="w-0.5 flex-1 bg-border my-2" />
+                  <div className="w-px flex-1 bg-primary/20 my-2" />
                 )}
               </div>
 
-              <div className="glass-card p-6 rounded-2xl mb-6 flex-1">
-                <span className="text-xs font-semibold text-primary tracking-wider uppercase">{edu.period}</span>
-                <h3 className="font-heading text-lg font-bold mt-1">{edu.institution}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{edu.degree}</p>
-                {edu.detail && <p className="text-xs text-muted-foreground/70 mt-1">{edu.detail}</p>}
+              <div className="glass-card p-6 rounded mb-6 flex-1">
+                <span className="font-mono text-[10px] font-bold text-primary tracking-wider">{edu.period}</span>
+                <h3 className="font-heading text-sm font-bold mt-2 tracking-wide">{edu.institution}</h3>
+                <p className="text-sm text-muted-foreground mt-1 font-body">{edu.degree}</p>
+                {edu.detail && <p className="text-xs text-muted-foreground/60 mt-1 font-mono">{edu.detail}</p>}
               </div>
             </div>
           ))}

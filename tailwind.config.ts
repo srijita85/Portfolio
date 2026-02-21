@@ -14,47 +14,10 @@ export default {
   	},
   	extend: {
   		fontFamily: {
-  			heading: [
-  				'Syne',
-  				'sans-serif'
-  			],
-  			body: [
-  				'Outfit',
-  				'sans-serif'
-  			],
-  			sans: [
-  				'Montserrat',
-  				'ui-sans-serif',
-  				'system-ui',
-  				'-apple-system',
-  				'BlinkMacSystemFont',
-  				'Segoe UI',
-  				'Roboto',
-  				'Helvetica Neue',
-  				'Arial',
-  				'Noto Sans',
-  				'sans-serif'
-  			],
-  			serif: [
-  				'Cormorant Garamond',
-  				'ui-serif',
-  				'Georgia',
-  				'Cambria',
-  				'Times New Roman',
-  				'Times',
-  				'serif'
-  			],
-  			mono: [
-  				'IBM Plex Mono',
-  				'ui-monospace',
-  				'SFMono-Regular',
-  				'Menlo',
-  				'Monaco',
-  				'Consolas',
-  				'Liberation Mono',
-  				'Courier New',
-  				'monospace'
-  			]
+  			heading: ['Orbitron', 'sans-serif'],
+  			body: ['Rajdhani', 'sans-serif'],
+  			sans: ['Rajdhani', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			mono: ['Space Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
   		},
   		colors: {
   			border: 'hsl(var(--border))',
@@ -108,43 +71,36 @@ export default {
   		},
   		keyframes: {
   			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
+  				from: { height: '0' },
+  				to: { height: 'var(--radix-accordion-content-height)' }
   			},
   			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
-  				},
-  				to: {
-  					height: '0'
-  				}
+  				from: { height: 'var(--radix-accordion-content-height)' },
+  				to: { height: '0' }
   			},
   			float: {
-  				'0%, 100%': {
-  					transform: 'translateY(0px)'
-  				},
-  				'50%': {
-  					transform: 'translateY(-10px)'
-  				}
+  				'0%, 100%': { transform: 'translateY(0px)' },
+  				'50%': { transform: 'translateY(-10px)' }
   			},
   			'pulse-glow': {
-  				'0%, 100%': {
-  					boxShadow: '0 0 20px hsl(262 60% 55% / 0.2)'
-  				},
-  				'50%': {
-  					boxShadow: '0 0 40px hsl(262 60% 55% / 0.4)'
-  				}
-  			}
+  				'0%, 100%': { boxShadow: '0 0 20px hsl(142 72% 50% / 0.15)' },
+  				'50%': { boxShadow: '0 0 40px hsl(142 72% 50% / 0.35)' }
+  			},
+  			flicker: {
+  				'0%, 100%': { opacity: '1' },
+  				'92%': { opacity: '1' },
+  				'93%': { opacity: '0.8' },
+  				'94%': { opacity: '1' },
+  				'96%': { opacity: '0.9' },
+  				'97%': { opacity: '1' }
+  			},
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out',
   			float: 'float 3s ease-in-out infinite',
-  			'pulse-glow': 'pulse-glow 2s ease-in-out infinite'
+  			'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+  			flicker: 'flicker 4s ease-in-out infinite',
   		},
   		boxShadow: {
   			'2xs': 'var(--shadow-2xs)',
