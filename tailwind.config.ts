@@ -83,8 +83,8 @@ export default {
   				'50%': { transform: 'translateY(-10px)' }
   			},
 			'pulse-glow': {
-				'0%, 100%': { boxShadow: '0 0 20px hsl(25 95% 55% / 0.15)' },
-				'50%': { boxShadow: '0 0 40px hsl(25 95% 55% / 0.3)' }
+				'0%, 100%': { boxShadow: '0 0 20px hsl(262 70% 55% / 0.1)' },
+				'50%': { boxShadow: '0 0 40px hsl(262 70% 55% / 0.2)' }
 			},
 			flicker: {
 				'0%, 100%': { opacity: '1' },
