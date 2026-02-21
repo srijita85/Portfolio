@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Syne', 'sans-serif'],
+        heading: ['Bricolage Grotesque', 'sans-serif'],
         body: ['Outfit', 'sans-serif'],
       },
       colors: {
