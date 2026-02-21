@@ -7,6 +7,7 @@ import SkillsSection from "@/components/SkillsSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import InnovationSection from "@/components/InnovationSection";
+import AchievementsSection from "@/components/AchievementsSection";
 import ContactSection from "@/components/ContactSection";
 
 const Index = () => {
@@ -21,6 +22,7 @@ const Index = () => {
       <ServicesSection />
       <ProjectsSection />
       <InnovationSection />
+      <AchievementsSection />
       <ContactSection />
 
       {/* Footer */}
