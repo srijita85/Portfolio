@@ -1,14 +1,33 @@
 import { useState } from "react";
-import { Mail, Github, Linkedin, ExternalLink, Send } from "lucide-react";
+import { Mail, Github, Linkedin, ExternalLink, Send, Loader2 } from "lucide-react";
+import emailjs from "@emailjs/browser";
+import { useToast } from "@/hooks/use-toast";
+
+const SERVICE_ID = "service_ao8then";
+const TEMPLATE_ID = "template_gu2mh8w";
+const PUBLIC_KEY = "5t-dIM8Dq55J1cYAI";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // placeholder
-    alert("Thank you for your message! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    setSending(true);
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+      }, PUBLIC_KEY);
+      toast({ title: "Message sent!", description: "Thank you! I'll get back to you soon." });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      toast({ title: "Failed to send", description: "Something went wrong. Please try again.", variant: "destructive" });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -20,7 +39,6 @@ const ContactSection = () => {
         </h2>
 
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-          {/* Form */}
           <form onSubmit={handleSubmit} className="glass-card p-8 rounded-3xl space-y-5 animate-fade-up stagger-2">
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Name</label>
@@ -57,10 +75,11 @@ const ContactSection = () => {
             </div>
             <button
               type="submit"
-              className="w-full gradient-primary text-primary-foreground py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+              disabled={sending}
+              className="w-full gradient-primary text-primary-foreground py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-60"
             >
-              <Send size={16} />
-              Send Message
+              {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+              {sending ? "Sending..." : "Send Message"}
             </button>
           </form>
 
