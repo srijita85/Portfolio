@@ -82,16 +82,16 @@ export default {
   				'0%, 100%': { transform: 'translateY(0px)' },
   				'50%': { transform: 'translateY(-10px)' }
   			},
-  			'pulse-glow': {
-  				'0%, 100%': { boxShadow: '0 0 20px hsl(142 72% 50% / 0.15)' },
-  				'50%': { boxShadow: '0 0 40px hsl(142 72% 50% / 0.35)' }
-  			},
-  			flicker: {
-  				'0%, 100%': { opacity: '1' },
-  				'92%': { opacity: '1' },
-  				'93%': { opacity: '0.8' },
-  				'94%': { opacity: '1' },
-  				'96%': { opacity: '0.9' },
+			'pulse-glow': {
+				'0%, 100%': { boxShadow: '0 0 20px hsl(25 95% 55% / 0.15)' },
+				'50%': { boxShadow: '0 0 40px hsl(25 95% 55% / 0.3)' }
+			},
+			flicker: {
+				'0%, 100%': { opacity: '1' },
+				'92%': { opacity: '1' },
+				'93%': { opacity: '0.8' },
+				'94%': { opacity: '1' },
+				'96%': { opacity: '0.9' },
   				'97%': { opacity: '1' }
   			},
   		},
