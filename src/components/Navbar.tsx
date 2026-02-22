@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -32,8 +32,13 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
-        <a href="#home" className="font-heading text-xl font-bold gradient-text">
-          Srijita.
+        <a href="#home" className="flex items-center gap-2 font-heading text-xl font-bold gradient-text">
+          <img
+            src="/favicon-32x32.png"
+            alt="S logo"
+            className="h-6 w-6 rounded-sm object-cover"
+          />
+          <span>Srijita.</span>
         </a>
 
         {/* Desktop nav */}
